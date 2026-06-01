@@ -4,7 +4,7 @@ Genie 5 is in **alpha**, but you no longer have to build it yourself — **pre-b
 
 > **Coming from Genie 4?** Install fresh first, then jump to [Importing from Genie 4](Importing-Genie4-Config) to bring your aliases, triggers, highlights, etc. across.
 
-> ⚠️ **Alpha builds are unsigned.** Windows and macOS will show a first-launch warning (SmartScreen / Gatekeeper). That's the missing code-signing certificate, not a problem with the file — see [Platform first-launch notes](#platform-first-launch-notes). Signed Windows builds are expected from **v5.0.0-alpha.4** onward.
+> ⚠️ **Alpha builds are unsigned.** Windows and macOS will show a first-launch warning (SmartScreen / Gatekeeper). That's the missing code-signing certificate, not a problem with the file — see [Platform first-launch notes](#platform-first-launch-notes). Signed Windows builds are expected from an upcoming release.
 
 ## Download a pre-built build (recommended)
 
