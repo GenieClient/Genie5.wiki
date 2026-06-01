@@ -4,6 +4,8 @@ Genie 5 is a cross-platform client for **[DragonRealms](https://www.play.net/dr)
 
 > ⚠️ **Alpha.** Genie 5 is in active development, targeting the most-used ~80% of Genie 4. Expect rough edges. Pages here describe current behavior and flag 🚧 items that are still on the roadmap.
 
+> ⬇️ **Pre-built downloads are here.** As of **v5.0.0-alpha.3.1**, native builds ship for **Windows, macOS (Apple Silicon + Intel), and Linux**, with an in-app updater on each. Grab the [latest release](https://github.com/GenieClient/Genie5/releases/latest) — see [Installation](Installation) to pick the right one, and [Releases & Changelog](Releases) for what's new.
+
 This wiki is organized **crawl → walk → run** — the further down you read, the more detail you get. New here? Start at the top and stop when you have what you need.
 
 ---
@@ -14,8 +16,9 @@ Everything you need for a first successful login.
 
 | Page | What it covers |
 | --- | --- |
-| **[Installation](Installation)** | Build and run on Windows, macOS, or Linux (.NET 8 SDK + two commands). |
+| **[Installation](Installation)** | Download a pre-built build for Windows, macOS, or Linux (or build from source). |
 | **[Quick Start](Quick-Start)** | Your first 5 minutes: connect, play, save a profile, run a script. |
+| **[Releases & Changelog](Releases)** | The latest build, what changed, and which download to grab. |
 | **[Importing from Genie 4](Importing-Genie4-Config)** | Bring your aliases, triggers, highlights, macros, and variables across. |
 | **[Application Folders](Application-Folders)** | Where Genie 5 keeps scripts, maps, logs, and config on each OS. |
 

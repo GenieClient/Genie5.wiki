@@ -16,9 +16,19 @@ The updater uses your system's default network settings, so OS-level proxy confi
 
 ## Core (the app)
 
-On **Windows**, application updates are delivered via [Velopack](https://velopack.io/): the updater fetches the new build from GitHub Releases and applies it in place, so the next launch is the new version. Release builds are code-signed (see the [README's code-signing section](https://github.com/GenieClient/Genie5/blob/main/README.md#code-signing-policy)).
+Application updates are delivered via [Velopack](https://velopack.io/): the updater fetches the new build from GitHub Releases and applies it in place, so the next launch is the new version. As of **v5.0.0-alpha.3.1** this works on **all three platforms** — Windows, macOS (Apple Silicon + Intel), and Linux (AppImage).
 
-> 🚧 **macOS and Linux update channels** are scoped but not yet wired — the per-platform paths and the updater abstraction are in place; what's missing is a packaging target (a `.app` bundle on macOS, an AppImage or similar on Linux) and a release source for each. Until then, update by pulling the latest build the way you installed it (see [Installation](Installation)).
+Auto-update requires that you installed via an updater-aware package:
+
+| Platform | Auto-updates if installed via | Update by hand if you used |
+| --- | --- | --- |
+| Windows | `Genie5-win-Setup.exe` | `Genie5-win-Portable.zip` |
+| macOS | `Genie5-osx-Setup.pkg` / `Genie5-osx-x64-Setup.pkg` | the `*-Portable.zip` bundles |
+| Linux | `Genie5.AppImage` | — |
+
+The plain **Portable `.zip`** builds don't register for updates — re-download from [Releases](https://github.com/GenieClient/Genie5/releases/latest) to upgrade those. Once you're on an updater-aware install, new releases arrive as small **delta** downloads (only the bytes that changed). See [Installation](Installation) for which download to pick.
+
+> **Signing:** alpha builds are currently unsigned, so first launch shows a SmartScreen / Gatekeeper warning ([details](Installation#platform-first-launch-notes)). A SignPath-backed signing pipeline is in progress (see the [README's code-signing section](https://github.com/GenieClient/Genie5/blob/main/README.md#code-signing-policy)); signed Windows builds are expected from the next release.
 
 ## Maps
 
@@ -30,7 +40,7 @@ The Plugins tab checks each installed plugin against its configured release feed
 
 ## Under the hood
 
-The updater is built around small, swappable pieces: a file-list source and a release source (with implementations for GitHub Contents and GitHub Releases), plus per-domain updaters for the app, maps, and plugins. That design is what lets the same dialog drive three very different update flows, and what will let macOS/Linux app updates slot in without reworking the UI.
+The updater is built around small, swappable pieces: a file-list source and a release source (with implementations for GitHub Contents and GitHub Releases), plus per-domain updaters for the app, maps, and plugins. That platform-neutral design is what lets the same dialog drive three very different update flows, and it's what let the macOS and Linux app-update channels slot in (in v5.0.0-alpha.3.1) without reworking the UI.
 
 ## What it never does
 
@@ -39,5 +49,6 @@ The updater is built around small, swappable pieces: a file-list source and a re
 ## Related
 
 - [Installation](Installation) — first install and platform notes.
+- [Releases & Changelog](Releases) — what shipped in each build.
 - [Updating Maps & Scripts](Updating-Maps-and-Scripts) — the Maps flow in detail.
 - [Plugins](Plugins) — managing plugins.

@@ -4,6 +4,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
+- [Releases & Changelog](Releases)
 - [Importing from Genie 4](Importing-Genie4-Config)
 - [Application Folders](Application-Folders)
 
