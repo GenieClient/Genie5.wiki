@@ -28,7 +28,7 @@ Auto-update requires that you installed via an updater-aware package:
 
 The plain **Portable `.zip`** builds don't register for updates — re-download from [Releases](https://github.com/GenieClient/Genie5/releases/latest) to upgrade those. Once you're on an updater-aware install, new releases arrive as small **delta** downloads (only the bytes that changed). See [Installation](Installation) for which download to pick.
 
-> **Signing:** alpha builds are currently unsigned, so first launch shows a SmartScreen / Gatekeeper warning ([details](Installation#platform-first-launch-notes)). A SignPath-backed signing pipeline is in progress (see the [README's code-signing section](https://github.com/GenieClient/Genie5/blob/main/README.md#code-signing-policy)); signed Windows builds are expected from the next release.
+> **Signing:** alpha builds are currently unsigned, so first launch shows a SmartScreen / Gatekeeper warning ([details](Installation#platform-first-launch-notes)). A SignPath-backed signing pipeline is in progress (see the [README's code-signing section](https://github.com/GenieClient/Genie5/blob/main/README.md#code-signing-policy)); signed Windows builds are expected from **v5.0.0-alpha.4**.
 
 ## Maps
 
