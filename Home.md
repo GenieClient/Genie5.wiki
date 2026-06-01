@@ -1,0 +1,72 @@
+# Genie 5
+
+Genie 5 is a cross-platform client for **[DragonRealms](https://www.play.net/dr)**, Simutronics' text MMO. It's a from-scratch rewrite of [Genie 4](https://github.com/GenieClient) on **.NET 8** and **[Avalonia](https://avaloniaui.net/)**, keeping Genie 4's scripting, mapping, highlighting, and triggering while running natively on **Windows, macOS, and Linux**.
+
+> ⚠️ **Alpha.** Genie 5 is in active development, targeting the most-used ~80% of Genie 4. Expect rough edges. Pages here describe current behavior and flag 🚧 items that are still on the roadmap.
+
+This wiki is organized **crawl → walk → run** — the further down you read, the more detail you get. New here? Start at the top and stop when you have what you need.
+
+---
+
+## 🐤 Crawl — get it running
+
+Everything you need for a first successful login.
+
+| Page | What it covers |
+| --- | --- |
+| **[Installation](Installation)** | Build and run on Windows, macOS, or Linux (.NET 8 SDK + two commands). |
+| **[Quick Start](Quick-Start)** | Your first 5 minutes: connect, play, save a profile, run a script. |
+| **[Importing from Genie 4](Importing-Genie4-Config)** | Bring your aliases, triggers, highlights, macros, and variables across. |
+| **[Application Folders](Application-Folders)** | Where Genie 5 keeps scripts, maps, logs, and config on each OS. |
+
+## 🚶 Walk — everyday use
+
+Day-to-day playing, customizing, and automating.
+
+| Page | What it covers |
+| --- | --- |
+| **[Connecting & Profiles](Connecting)** | The three connection modes (SGE, Lich, replay), the Connect dialog, and encrypted per-character profiles. |
+| **[The Interface](The-Interface)** | The dockable panels — game text, vitals, hands, room, stream tabs, mapper — plus the command bar, clickable links, and saved layouts. |
+| **[Configuration & Rules](Configuration)** | Aliases, triggers, highlights, substitutes, gags, macros, variables, and classes — set from the command bar or the Configuration dialog. |
+| **[Scripting](Scripting)** | Write and run `.cmd` scripts — a friendly tour from "hello world" up. |
+| **[The Mapper](Mapper)** | Room tracking, click-to-walk, Less Obvious Paths, and the attended-mode walking rules. |
+| **[Updating Maps & Scripts](Updating-Maps-and-Scripts)** | Pull the latest community zone maps and keep them merged with your own progress. |
+| **[Lich 5 Integration](Lich-5-Integration)** | Run Genie behind a [Lich 5](https://github.com/elanthia-online/lich-5) proxy with your Ruby scripts intact. |
+
+## 🏃 Run — power user & contributor
+
+The deep end: the full scripting language, the mapper's internals, plugins, and how the engine is put together.
+
+| Page | What it covers |
+| --- | --- |
+| **[Scripting Reference](Scripting-Reference)** | The complete `.cmd` vocabulary, `%`/`$` variable scopes, the roundtime gate, type-ahead, and where Genie 5 diverges from Genie 4. |
+| **[Cross-Zone Travel](Cross-Zone-Travel)** | The `ZoneConnections.xml` transit graph, the multi-zone pathfinder, and the connection editor. |
+| **[Plugins](Plugins)** | The plugin contract, the `#plugin` command, the Experience-tracker example, and the trust model. |
+| **[Keeping Up to Date](Updates)** | The integrated updater — Core app, maps, and plugins. |
+| **[AI Advisor (planned)](AI-Advisor)** 🚧 | The advisor-only AI design and its privacy guarantees — opt-in, never agentive. |
+| **[Policy Compliance](Policy-Compliance)** | How Genie 5 stays inside Simutronics' Allowed Software policy, and the five hard "nevers." |
+| **[Architecture](Architecture)** | The one-way pipeline, the `Genie.Core` / `Genie.App` split, and the embedding story. |
+| **[Building from Source](Building-from-Source)** | Project layout, the dev test harness, and the developer docs index. |
+| **[Troubleshooting & FAQ](Troubleshooting)** | Common problems and how to fix them. |
+
+---
+
+## Three ways to connect
+
+Genie 5 reaches DragonRealms three ways — all chosen from **File → Connect…**:
+
+- **Simutronics SGE login** — the standard "log in with your DragonRealms account" flow. Genie 5 authenticates and finds the right game server itself.
+- **Lich proxy** — point Genie at a running [Lich 5](https://github.com/elanthia-online/lich-5) on `127.0.0.1:8000`; your Ruby scripts keep working.
+- **Dev replay** — replay a recorded session through the engine (development and testing).
+
+See **[Connecting & Profiles](Connecting)** for the walkthrough.
+
+## Community & links
+
+- **Discord** — [discord.gg/MtmzE2w](https://discord.gg/MtmzE2w) — the long-running Genie community server (shared with Genie 4). Alpha-tester chat, scripting help, mapper questions.
+- **Issues** — [report a bug or request a feature](https://github.com/GenieClient/Genie5/issues).
+- **Releases** — [download builds](https://github.com/GenieClient/Genie5/releases) as they ship.
+- **Contributing** — [CONTRIBUTING.md](https://github.com/GenieClient/Genie5/blob/main/CONTRIBUTING.md). PRs welcome.
+- **Developer docs** — the [`docs/` folder](https://github.com/GenieClient/Genie5/tree/main/docs) covers the parser, scripting engine, and mapper internals.
+
+> Genie 5 is third-party software for DragonRealms and is designed to live within Simutronics' [Allowed Software policy](https://elanthipedia.play.net/DragonRealms_Policy:_Allowed_Software). See **[Policy Compliance](Policy-Compliance)** for what that means in practice.
