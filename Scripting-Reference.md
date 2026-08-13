@@ -96,7 +96,7 @@ Text you **send to the game** (typed or scripted) also runs through actions and 
 | Statement | Notes |
 | --- | --- |
 | `echo text` | Print to the echo channel (main window + Scripts panel). |
-| `#statusbar [N] text` | Show `text` in one of ten positional slots just below the vitals Status Bar (`#status` is a synonym). `N` (1–10, default 1) picks the slot, and the slot keeps its position — like Genie 4's status strip, so scripts can use slots as columns. Text persists until overwritten; an empty `text` clears slot `N`, `#statusbar clearall` empties all ten, and the row hides itself when every slot is empty. |
+| `#statusbar [N] text` | Show `text` in one of ten positional slots just below the vitals Status Bar (`#status` is a synonym). `N` (1–10, default 1) picks the slot, and the slot keeps its position — like Genie 4's status strip, so scripts can use slots as columns. Text persists until overwritten; an empty `text` clears slot `N`, `#statusbar clearall` empties all ten, and the row hides itself when every slot is empty. Every populated slot sizes to its text and the cells pack left in slot order; empty slots take no space. Slot 1 may additionally grow into any width left over (so a single long un-numbered `#statusbar` line still spans the window, as scripts like uber.cmd expect) and trims with an ellipsis instead of pushing later slots off screen. |
 | `#flash` | Flash the Genie entry in the taskbar (Windows) or bounce the dock icon (macOS) until you bring the window back to the front — Genie 4 style. Classic use is a trigger action so a whisper or a hunting-script alert grabs your attention while Genie is in the background. Does nothing when the window is already focused. |
 | `debug N` | Per-script trace verbosity (1 = goto/gosub/return … 10 = every line). |
 | `include <file>.js` | Load a JavaScript function library for this script run — see [JavaScript Scripting](JavaScript-Scripting). |
@@ -139,7 +139,10 @@ These live game-state globals are mirrored as events arrive (a non-exhaustive li
 | Global | Source |
 | --- | --- |
 | `$health`, `$mana`, `$spirit`, `$stamina`/`$fatigue`, `$concentration`, `$encumbrance` | progress bars |
-| `$roundtime`, `$casttime` | live seconds remaining |
+| `$roundtime` | seconds remaining at event time |
+| `$casttime` | raw epoch of when the cast is fully prepped (Genie 4 parity — compose `$casttime - $spellstarttime`) |
+| `$spellpreptime` | full prep length in seconds (constant per spell) |
+| `$spelltime`, `$spellstarttime`, `$casttimeremaining` | computed live on every read: elapsed count-up, prep-start epoch, countdown-to-prepped |
 | `$righthand` / `$righthandnoun` / `$righthandid` (and `left*`) | held items |
 | `$preparedspell`, `$stance` | prepared spell, stance |
 | `$standing`, `$kneeling`, `$prone`, `$sitting`, `$stunned`, `$hidden`, `$invisible`, `$dead`, `$webbed`, `$joined`, `$bleeding`, `$poisoned`, `$diseased` | status indicators (`1`/`0`) |
