@@ -73,7 +73,7 @@ Script-compat regressions are treated as bugs — please [file an issue](https:/
 Turn on the AutoMapper (learning) toggle and walk through the area so rooms get stamped, or pull a fresh copy of the zone via **Maps ▸ Update from Official Repo…**. Dense cities with duplicate room titles can briefly fail to lock on — Genie declines rather than guessing wrong. See [The Mapper](Mapper).
 
 **Click-to-walk stopped partway.**
-Expected if you typed a command, pressed Esc, the window lost focus for ~60s, or you got knocked off the route — the walker cancels rather than firing the wrong command. Click again to restart. See [Policy Compliance](Policy-Compliance).
+Expected if you typed a command, pressed Esc, or you got knocked off the route — the walker cancels rather than firing the wrong command. Click again to restart. (Separately, the **opt-in, off-by-default** idle backstop can *pause* a walk after the window has been unfocused a while — that one shows a **Resume** button rather than canceling.) See [Policy Compliance](Policy-Compliance).
 
 **A route won't cross zones.**
 Cross-zone routing is built in — `#goto` a room in another zone (or click one while browsing another zone's map) and Genie walks you across the boundary. If a particular route won't cross, the zone link is probably missing: the maps' border-room notes may not mark that crossing, or the transit table may need an entry — check **Maps ▸ Cross-Zone Connections…**. See [Cross-Zone Travel](Cross-Zone-Travel).
@@ -84,7 +84,7 @@ Cross-zone routing is built in — `#goto` a room in another zone (or click one 
 No network, a proxy/firewall blocking the repo host, or a badly-skewed system clock (which breaks TLS). Local maps are never corrupted by a failed update — failed files are skipped; re-run later. See [Updating Maps & Scripts](Updating-Maps-and-Scripts#troubleshooting).
 
 **The app updater didn't offer an update.**
-In-app **Core** updates work on all three platforms, but only if you installed an updater-aware package: `01-Windows-Genie5-Setup.exe` (Windows), a `.pkg` (macOS), or the `04-Linux-Genie5.AppImage` (Linux). The plain **Portable `.zip`** builds don't register for updates — re-download from [Releases](https://github.com/GenieClient/Genie5/releases/latest) to upgrade those. See [Keeping Up to Date](Updates#core-the-app).
+In-app **Core** updates work on all three platforms with any official download — Setup.exe and the Portable `.zip` alike are Velopack-aware. What *can't* self-update is a source build (`dotnet run` / a raw publish folder); the Updates dialog tells you so. Also check the **channel** selector in the Updates dialog (during the beta it should be on **beta** — the stable channel stays "up to date" until 5.0.0 ships). As a last resort, re-download from [Releases](https://github.com/GenieClient/Genie5/releases/latest). See [Keeping Up to Date](Updates#core-the-app).
 
 ## Resetting to a clean state
 
