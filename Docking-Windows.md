@@ -22,7 +22,7 @@ Drop a window on the **▣ centre** target and it joins that pane's **tab group*
 
 ![Before and after diagram of tab docking — the Thoughts window is dragged onto the stream pane's centre target, then appears as a fourth tab beside Logons, Talk, and Whispers](images/docking-as-tab.png)
 
-Tab docking is the space-saver: use it for windows you check on demand rather than watch constantly. When a pane holds more tabs than fit its width, **◀ ▶ overflow arrows** appear on the tab strip to scroll through them, and activating an off-screen tab (from the Window menu or by keyboard) scrolls it into view automatically. One thing to know: a background tab quietly collects its text until you click it — if you'd rather never miss a stream, give it its own section instead, or turn on that stream's *"Also show this stream in the Main window"* toggle (Configuration → **Layout** tab).
+Tab docking is the space-saver: use it for windows you check on demand rather than watch constantly. When a pane holds more tabs than fit its width, **◀ ▶ overflow arrows** appear on the tab strip to scroll through them, and activating an off-screen tab (from the Window menu or by keyboard) scrolls it into view automatically. One thing to know: a background tab only blinks its title when new text arrives (turn that off per window with right-click ▸ **Flash on Activity**) — if you'd rather never miss a stream, give it its own section instead, or turn on that stream's *"Also show this stream in the Main window"* toggle (Configuration → **Layout** → **Windows**, or right-click ▸ **Show in Main Window**).
 
 ## Docking as a new section
 
@@ -38,11 +38,20 @@ To **resize** sections, drag the divider between them.
 
 A window doesn't have to live in the dock at all:
 
-- **Drag it out** — release the drag away from any dock target and the window floats in its own OS window (handy for a second monitor).
+- **Drag it out** — release the drag away from any dock target and the window floats in its own OS window (handy for a second monitor). (Not in [windowed mode](#windowed-mode-mdi), where windows stay inside the main window.)
 - **Right-click → Float** — every window's right-click menu has a **Float** entry; on a window that's already floating it reads **Re-dock** and sends it back into the layout.
 - **Hide Title Bar** — a floating window's right-click menu also offers **Hide Title Bar** for a chromeless, screen-space-saving float; bring it back with **Show Title Bar**.
 
 To re-dock by hand, drag the floating window back over the main window and use the same dock targets as always.
+
+## Hiding the title bar of a window docked on its own
+
+When a docked window is the **only** tab in its section, the title bar above it just repeats its name. Right-click inside the window and choose **Hide Title Bar** to give that row back to the content. For the Game window, alone in its group, the same item hides the group's tab strip.
+
+- The choice is remembered **per window**, between sessions.
+- It only applies while the window is alone. Drop a second tab into the section and the title bar comes back, since the tabs are how you switch between them. Take the tab out again and the bar hides again.
+- To undo it, right-click the window and choose **Show Title Bar**. Float and Close stay in the same right-click menu, so hiding the bar doesn't take them away.
+- **View ▸ Window Banners** still hides every docked title bar at once. This item is the per-window version.
 
 ## Closing and getting windows back
 
@@ -54,7 +63,15 @@ Everything on this page is remembered automatically between sessions. Beyond tha
 
 - **Layout → Save Layout As… / Load Layout / Manage Layouts…** — keep several named arrangements and switch between them.
 - **Layout → Reset to Default Layout** — back to the out-of-the-box three-column arrangement.
-- **Layout → Windowed Mode (MDI)** — prefer free-floating child windows over docked panes entirely, Genie 4-style.
+- **Layout → Windowed Mode (MDI)** — prefer free-floating child windows over docked panes entirely, Genie 4-style. See below.
+
+## Windowed mode (MDI)
+
+**Layout → Windowed Mode (MDI)** turns every open panel into a child window inside the main window, the way Genie 4 worked. It is also what gives windows the Genie 4 title bars: the **Genie 4 Classic** theme changes colours only, so pick windowed mode (or the built-in **Heirloom** layout, which uses it) for the classic look.
+
+- **Switching keeps what you have open.** Windows that are open stay open and closed ones stay closed, in both directions. Going into windowed mode, the windows are tiled where their docked panes were, so a group of stream tabs becomes a row of stream windows. A window you had already placed in windowed mode earlier in the session goes back to that spot.
+- **Switching back restores your docked arrangement** from before you entered windowed mode, with any windows you opened or closed in the meantime added or removed. Loading a layout replaces that memory, so after a load you land on the default docked arrangement instead.
+- **Child windows stay inside the main window.** They can't be dragged or floated out of it. A panel you last had floating in docked mode opens as a child window while windowed mode is on.
 
 ## Related
 

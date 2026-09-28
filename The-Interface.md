@@ -24,20 +24,21 @@ Out of the box you get a three-column arrangement:
 | --- | --- |
 | **Game** | The main scrolling game text. Supports clickable links and per-tag visibility (below). |
 | **Room** | Current room title, description, and obvious paths — split out from the game text so it's always glanceable. Creature names honor MonsterBold coloring. |
-| **Mobs**, **Players** | The creatures and the other players in the room, as two separate glanceable lists. |
+| **Mobs**, **Players** | The creatures and the other players in the room, as two separate glanceable lists. After you run `assess`, the Mobs list switches to the game's own assess view: the creatures in assess order with their numbers, each one's balance, where it is relative to you, and the range — plus whether it's hostile, engaged, or flying as that keeps changing. Click a creature to face it, or right-click for face / look. It returns to the plain list when you leave the room. |
 | **Inventory** | What you're carrying. |
 | **Vitals** | Health / mana / spirit / fatigue / concentration bars as a dockable panel (the same numbers as the bottom vitals strip). |
 | **Inventory View** | A searchable catalog of everything your characters own — person, vault, deed register, home, and Trader storage — with item weight/size columns and a player-shop price search. See [the Inventory View window](#the-inventory-view-window) below. |
-| **Mapper** | The zone map with your current room highlighted; click a room to walk there. Starts **floating** in its own window; dock it by dragging. A top-level **Maps** menu collects the mapper actions — show/float the Mapper, AutoMapper settings, map updates, and the cross-zone connection editor. See [The Mapper](Mapper). |
+| **Mapper** | The zone map with your current room highlighted; right-click a room ▸ **Go Here** (or Ctrl+click it) to walk there. Starts **floating** in its own window; dock it by dragging. A top-level **Maps** menu collects the mapper actions — show/float the Mapper, AutoMapper settings, map updates, and the cross-zone connection editor. See [The Mapper](Mapper). |
 | **Experience** | Live skill learning states. A **Density** slider on the panel condenses each skill line to taste (**Full → No count → Numbers only → Short names → Brief**); the same setting is scriptable as `#config experiencedensity`. A **Sort** dropdown picks the classic EXPTracker orders — A to Z, Left to Right (Armor / Weapons / Magic / Survival / Lore, reorderable via `#config experiencesortorder`), or by learning rate in either direction (`#config experiencesort`). **Echo** flushes each pulse to the game window as `Learned: Skill(+2)` / `Pulsed: Skill(-1)` lines (`#config experienceecho` — display-only; to also feed those lines to your triggers/actions, opt in with `#config experienceechoparse`), and **Rested** shows stored / usable / cycle-refresh rested EXP under the summary (`#config experiencerested` — the `$RestedEXP.*` globals populate either way). |
 | **Active Spells** | Your running spell effects with time remaining. |
 | **Time Tracker** | Elanthian date, moon/sun rise-set countdowns, and the observed sky, tracked by the built-in Time Tracker (`/tt help`). |
 | **Analytics** | Charts over your experience history — session gain bars, a long-horizon rank curve per skill, and session-vs-session comparison. See [the Analytics panel](#the-analytics-panel) below. |
-| **Script Manager** | Your script library, the running-script list with pause/abort controls, and a separate scrollback for script output (`[script]` lines, `#echo`, debug traces) — so a busy hunt script doesn't clutter the main window. Toggled from the top-level **Scripts** menu (not Window), which also has List / Pause All / Resume All / Abort All and external-editor entries. |
-| **Injuries** | A body silhouette showing per-region wounds and scars from the game's injury data, colour-coded by severity, with a text list alongside. An opt-in auto-refresh (`#config injuriespoll N`) can poll `health` every *N* seconds to refine the nervous-system reading while the panel is open. |
+| **Script Manager** | Your script library, the running-script list with pause/abort controls, and a separate scrollback for script output (`[script]` lines, `#echo`, debug traces) — so a busy hunt script doesn't clutter the main window. Toggled from the top-level **Scripts** menu (not Window), which also has List / Pause All / Resume All / Abort All and external-editor entries. **Edit** opens the selected script in the built-in [script editor](Scripting#the-script-editor). |
+| **Injuries** | A body silhouette showing per-region wounds and scars from the game's injury data, colour-coded by severity, with a text list alongside. Typing `health` refines the nervous-system reading (wound vs scar) and clears any region the report no longer names. |
+| **Healing** | An Empath healing console: each patient's `perceive health` or `touch` reading as a body diagram coloured on DragonRealms' full 13-step wound scale, with click-to-heal, **Take All**, and spell buttons. See [the Healing window](#the-healing-window) below. |
 | **Portrait** | DragonRealms room/scene artwork for the current area (`#config showimages`) — the panel Genie 4 called Portrait. |
 | **Raw XML** | The unparsed server stream, for debugging and parser spelunking. |
-| **Stream tabs** | DragonRealms routes certain text to named streams. Genie surfaces **Talk**, **Whispers**, **Thoughts**, **OOC**, **Combat**, **Logons**, **Familiar**, **Deaths**, **Assess**, **Atmospherics**, **Log**, and **Item Log** as their own windows so they each keep a clean scrollback. (Speech and whispers also appear in the main window — DragonRealms sends them to both by design.) |
+| **Stream tabs** | DragonRealms routes certain text to named streams. Genie surfaces **Talk**, **Whispers**, **Thoughts**, **OOC**, **Conversation**, **Group**, **Combat**, **Logons**, **Familiar**, **Deaths**, **Assess**, **Atmospherics**, **Log**, and **Item Log** as their own windows so they each keep a clean scrollback. (Speech and whispers also appear in the main window — DragonRealms sends them to both by design.) OOC, Conversation, Group and Atmospherics start hidden; turn them on from the Window menu. A stream Genie has no window for yet still shows in the main window, marked with its name in brackets (for example `[newstream] …`), rather than disappearing. |
 
 Toggle panels from the **Window** menu (two exceptions: the Mapper toggle lives on the **Maps** menu, the Script Manager on the **Scripts** menu). Drag a panel's tab to re-dock it; drag it out to **float** it in its own window, and drag it back to re-dock. A floated window's title-bar menu has a **Hide Title Bar** option for a leaner look. When a section holds more tabs than fit, **◀ ▶ overflow arrows** appear on the tab strip, and activating an off-screen tab scrolls it into view. For a picture-by-picture guide to the dock targets — docking **as a tab** vs. splitting off a **new section** — see [Docking Windows](Docking-Windows).
 
@@ -49,7 +50,7 @@ Toggle panels from the **Window** menu (two exceptions: the Mapper toggle lives 
 
 *The Active Spells panel — each effect with its time remaining.*
 
-Every stream window also has an **"Also show this stream in the Main window"** toggle (Configuration → **Layout** tab, per window) that additionally echoes its lines into the main game window, Genie 4-style. The Layout tab is also where each window's font is set. Highlight rules can likewise be **scoped to specific windows** — see [Configuration & Rules](Configuration#highlights--coloring-text).
+Every stream window also has an **"Also show this stream in the Main window"** toggle (Configuration → **Layout** → **Windows**, per window — or right-click the window ▸ **Show in Main Window**) that additionally echoes its lines into the main game window, Genie 4-style. The Layout → Windows tab is also where each window's font is set. Highlight rules can likewise be **scoped to specific windows** — see [Configuration & Rules](Configuration#highlights--coloring-text).
 
 Scripts can create their **own named windows** too — the Genie 4 menu-script commands (`#window`, `#link`, `#echo >window`) build clickable menu panels that dock like any other. See the [Scripting Reference](Scripting-Reference#named-windows-links-and-logging).
 
@@ -79,11 +80,58 @@ A character dropdown switches whose history you're looking at. The store lives i
 
 The catalog is saved to `InventoryView.xml` in your data folder in the same format the Genie 4 InventoryView plugin used, so an existing file carries over as-is. Scans finish with a `InventoryView scan complete` line through the parse pipeline, so a login script can `waitforre` it. Type `/iv help` for the full command list.
 
+## The Healing window
+
+**Healing** (toggle it from the **Window** menu; hidden until you open it) is an Empath's healing console, in the spirit of Genie 4's Crutch plugin. It is fed by the text DragonRealms prints for `perceive health` and for an empath's `touch` — nothing else — and it acts only when you click one of its buttons.
+
+- **Patient.** Type a name (leave it blank for yourself) and click **Touch** to diagnose a patient or **Perceive** to send `perceive health` (`perceive health <name>` for someone else). Every reading lands in the list underneath, one row per patient with its time, and stays there until a newer reading for that patient replaces it or you click **Forget**. Picking a row shows that patient and points the buttons at them.
+- **Body diagram.** One tile per body region, coloured from green through amber to deep red across all thirteen severities, with the step number on the tile. The dropdown chooses which of the four readings the tiles show — **Fresh External**, **Fresh Internal**, **Scar External**, **Scar Internal**. Hover a tile for all four at once; the **Wounds** list under the panel spells out every wound in words. Vitality, **Poisoned** and **Diseased** show under the diagram.
+- **Click a wounded tile** to heal it on the axis you're viewing. For a patient that sends `take <patient> <part>` (with `internal` and/or `scar` as the axis needs). For yourself it prepares **Heal Wounds** (fresh) or **Heal Scars** (scar) and casts at that part.
+- **Take All** queues one `take` per wound on the patient's latest reading — fresh wounds first, worst first — through the ordinary `#send` queue, so each goes when your roundtime clears. **Stop** sends `#queue clear` and cancels whatever hasn't gone yet. **Quick takes** adds `quick` to every take.
+- **Vitality / Poison / Disease** take that condition from a patient (`take <patient> vitality`), or for yourself prepare Vitality Healing, Flush Poisons, or Cure Disease.
+- **Spells.** One button per Empath spell — **HW** Heal Wounds, **HS** Heal Scars, **HEAL** Heal, **REGE** Regenerate, **VH** Vitality Healing, **BS** Blood Staunching, **FP** Flush Poisons, **CD** Cure Disease, **REFR** Refresh.
+
+**Mana and cast wait.** Open **Mana and cast wait** to set each spell's mana and the seconds between preparing and casting. With a wait of **0** (the default) a spell button only prepares the spell; a **Cast** button then appears and sends the cast when you click it. Set a wait and the cast is queued that many seconds after the prep instead. A blank mana uses your Genie 4 `GCTextBoxMana…` variable if you imported one, otherwise the spell's minimum. The values are saved per character (`healing.json` in your profile folder), and every value you set is also published under Crutch's variable names — `$GCTextBoxManaHW`, `$GCTextBoxDelayHW` and so on — so scripts that read them keep working.
+
+Nothing in this window sends on its own: a reading arriving only redraws it, and there is no timer. Every command goes through the same path as a line you type.
+
 ## The Alterations menu
 
 Not every tool belongs in the layout. **Alterations** is its own top-level menu rather than a panel, because designing an item alteration is something you sit down and do — nothing on that screen changes while you play, so it doesn't need a permanent slot competing with the panels that track your session.
 
 **Alterations ▸ Open Designer…** gives you the four alteration fields with live length counters, builds the request line as you type, and keeps a library of designs shared across your characters. It works entirely offline, before you connect. If you used the Alteration Buddy plugin in Genie 4, your `alterations.csv` imports straight in. See [Alterations](Alterations).
+
+## SimuCoins
+
+`/sc` signs in to [store.play.net](https://store.play.net/), reports your SimuCoin balance and how long until your next subscription reward, and claims that reward if one is already waiting.
+
+- `/sc` — the account you're connected as. No arguments: Genie already has these credentials if you saved the password with your profile.
+- `/sc <account> <password>` — some other account, one off. Nothing is stored.
+- `/sca` — every distinct account across your saved profiles, one after another. An account with a profile per character is only checked once.
+- `/sct` and `/sctext` are aliases of `/sc`, and `/scall` of `/sca`, for Genie 4 muscle memory. Type `/sc help` for the list.
+
+**It only ever runs because you typed it.** There's no timer, no check at connect, and no trigger shipped for it. The Genie 4 plugin's README suggested a `^Welcome to DragonRealms` trigger firing `/sca` at every login; that isn't shipped and isn't recommended. You can write one yourself, but that's your call to make rather than a default.
+
+If the store is redesigned, a check will say it couldn't read the page rather than quietly reporting a balance of zero — the page is scraped, so it's expected to need repair from time to time.
+
+This is a rebuild of Thires's Genie 4 **SimuCoins** plugin, with his blessing.
+
+## SpellInfo
+
+`/spellinfo` is a spell reference in the command bar: every DragonRealms spell's guild, mana type, spellbook, difficulty, skill, effect, prep range, and contest, looked up without leaving the game.
+
+- `/spellinfo name <spell>` — the full details for one spell. Case doesn't matter, and part of a name works too (`/spellinfo name lightning`); if several spells match, you get a list to pick from.
+- `/spellinfo abbr <abbreviation>` — the same, by abbreviation (`/spellinfo abbr gz`).
+- `/spellinfo guild <guild>` and `/spellinfo mana <mana type>` — every spell in a guild, or of a mana type.
+- `/spellinfo query …` — stack filters to narrow a list: `/guild`, `/mana`, `/difficulty`, and `/skill`, in any order. For example `/spellinfo query /mana elemental /difficulty intro /skill targeted`. The start of a value is enough as long as only one value fits it (`/guild moon`, `/mana life`, `/skill aug`); if it doesn't, the reply lists the choices. `/spellinfo query help` shows examples.
+- `/spellinfo refresh` — download the spell list again.
+- `/spellinfo help` — the list of commands.
+
+**Every spell in a list is clickable**: click one to see its details. The details end with a link to the spell's Elanthipedia page.
+
+**Where the data comes from.** The spell list is a feed built nightly from [Elanthipedia](https://elanthipedia.play.net/), so it follows the wiki rather than going out of date the way the Genie 4 plugin's bundled list did. Genie downloads it the first time you use a `/spellinfo` command and saves it as `SpellInfo.spells.json` in your data folder (one copy for all your characters). After that, lookups come from that saved copy, and Genie checks for a new list at most once a day, when you next use a command. If the feed can't be reached, the saved copy is used and `/spellinfo refresh` tells you so. Nothing is downloaded while you play unless you type a `/spellinfo` command.
+
+This is a port of Etherian's Genie 4 **SpellInfo** plugin, from source he provided. The plugin's other feature, adding spell details to other characters' cast messages, isn't in Genie 5 yet.
 
 ## The bottom strips
 
@@ -129,22 +177,24 @@ The **Window → Game Window** submenu lets you independently show or hide three
 - **Echo** — Genie's own confirmations.
 - **Script lines** — output from running scripts.
 
-Turn off script lines, for example, to keep a busy hunt script from cluttering the main window (its output still appears in the Scripts panel).
+Turn off script lines, for example, to keep a busy hunt script from cluttering the main window (its output still appears in the **Script Manager**).
 
 ## Layouts
 
 Rearrange the panels however you like, then keep the arrangement — the **Layout** menu manages it all:
 
 - **Layout → Save Layout As… / Load Layout / Manage Layouts…** — keep several named layouts (a "Combat" layout vs. an "In-Character" layout) and switch between them; **Manage Layouts…** also picks the default.
+- Three layouts ship with Genie and appear in **Load Layout** marked *built-in*: **Strongbox** (the out-of-the-box three-column dock with a floating Mapper), **Shadowveil** (room and story columns around the game text, chatter and experience at right), and **Heirloom** (the Genie 4 arrangement in windowed mode — Game over Talk at the left, the Thoughts/Experience/Whispers/Familiar/Active Spells stack beside it, Arrivals floating over it, and the Mapper filling the right half). Saving over a built-in makes your own editable copy; deleting that copy brings the shipped one back.
 - **Layout → Reset to Default Layout** restores the three-column arrangement.
-- **Layout → Windowed Mode (MDI)** switches from docked panels to free-floating child windows, Genie 4-style.
+- **Layout → Windowed Mode (MDI)** switches from docked panels to child windows inside the main window, Genie 4-style, keeping the panels you have open. It is what gives windows the Genie 4 title bars; the Genie 4 Classic theme changes colours only. See [Docking Windows](Docking-Windows#windowed-mode-mdi).
 - **Layout → Always on Top** keeps Genie above other windows.
 - **Layout → Align Input to Game Window** makes the command bar track the Game window's width instead of spanning the full frame.
 - **Layout → Magic Panels** hides the mana bar, cast bar, and spell labels — tidy on a non-caster.
 - **Layout → Icon Bar** shows or hides the status-chip strip.
-- The Layout menu also holds the rest of the window chrome: **Hands Strip** / **Enhanced Hands Strip** / **Hands Strip Position**, **Roundtime Position**, **Status Bar**, **Zone / Room ID** (with **Zone as Number**), **Guild in Title Bar**, **Disconnect Popup**, and **Reset Layout** (restores all windows to visible).
+- The Layout menu also holds the rest of the window chrome: **Hands Strip** / **Enhanced Hands Strip** / **Hands Strip Position**, **Roundtime Position**, **Status Bar**, **Zone / Room ID** (with **Zone as Number**), **Guild in Title Bar**, **Disconnect Popup**, and **Reset Layout** (currently the same as Reset to Default Layout).
 - The **Connect dialog** has a per-profile **startup layout** picker, so a character can load its saved layout automatically on connect.
 - Floating the Mapper, hiding panels you don't use, and moving the hands strip are all remembered.
+- **A saved layout carries every bar**, as Genie 4's did: the hands strip, the Icon Bar, the Health bar and the Script Bar (each one's position and whether it shows) and **Magic Panels**. Loading a layout, or connecting with a character's startup layout, puts them all back. A layout saved before beta.9.6 leaves your current bars alone.
 
 ## Themes
 
@@ -152,12 +202,12 @@ Genie ships **seven built-in themes** under **Edit → Theme** — **Dark** (the
 
 ## Display settings
 
-**Edit → Display Settings…** controls fonts, game-text and echo colors, theme selection, and the external editor used by `#edit`. (The roundtime indicator's position and the hands-strip position are set from the **Layout** menu.)
+**Edit → Display Settings…** controls fonts, game-text and echo colors, theme selection, and the external editor `#edit` uses when `#config externaleditor` is on. (The roundtime indicator's position and the hands-strip position are set from the **Layout** menu.) The theme editor shows the same Game text and Echoes colors. They're one setting each, not two copies; see [Themes](Configuration#themes). Panel and category colors, such as the creature color used by the Mobs panel, are on the **Configuration → Presets** tab.
 
 A few more odds and ends:
 
-- **File → Open Log In Editor** opens the current (or most recent) Auto Log text file in your editor — Genie 4 parity, new in beta.4.
-- An opt-in **AvaloniaEdit-based game window renderer** is available behind `#config useeditorgamewindow on` (default off), also new in beta.4.
+- **File → Open Log In Editor** opens the current (or most recent) Auto Log text file in your editor — Genie 4 parity.
+- An opt-in **AvaloniaEdit-based game window renderer** is available behind `#config useeditorgamewindow on` (default off).
 - **Help → Performance → Show Performance Overlay** shows live per-stage pipeline timing (parse, scripts, triggers, highlights, substitutes, gags, plugins).
 
 ## Related

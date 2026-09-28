@@ -2,13 +2,32 @@
 
 Where to get Genie 5 and what changed in each build. Downloads live on the [Releases page](https://github.com/GenieClient/Genie5/releases); the [latest release](https://github.com/GenieClient/Genie5/releases/latest) is always the one to grab. For how to install each download, see [Installation](Installation); for staying current after that, [Keeping Up to Date](Updates).
 
-> Genie 5 is now in **beta**. Versions are tagged `v5.0.0-beta.N` (earlier builds were `v5.0.0-alpha.N`). **Windows** release binaries are **EV code-signed** under **Shadow Realms LLC**, the project's support partner; **macOS and Linux** builds are unsigned for now and show a first-launch warning — see [Installation](Installation#platform-first-launch-notes).
+> Genie 5 is now in **beta**. Versions are tagged `v5.0.0-beta.N` or `v5.0.0-beta.N.M` (earlier builds were `v5.0.0-alpha.N`). **Windows** release binaries are **EV code-signed** under **Shadow Realms LLC**, the project's support partner; **macOS and Linux** builds are unsigned for now and show a first-launch warning — see [Installation](Installation#platform-first-launch-notes).
 
-## Latest: v5.0.0-beta.9.5 — Carried Over
+## Latest: v5.0.0-beta.9.6 — Well Placed
+
+The windows DragonRealms sends you learn where they belong, and a large community-issue sweep lands on the script engine, the mapper and the dock.
+
+> **📡 Beta channel.** Beta builds ship as GitHub **pre-releases**, so the Core updater's **beta** channel delivers them; **Help → Check for Updates** offers **beta.9.6** as a delta from beta.9.5.
+
+- **Server dialogs: a settings page, placement hints and "Beside another window"** — **Configuration ▸ Layout ▸ Server Dialogs** lists every answer you have given a dialog: change where it goes, toggle auto-open, or Forget it. "Where DR suggests" now reads the hint the game sends (`right`, `left`, `center`, `force-center`), a new mode opens a dialog as a tab beside any window you pick, and once you move a dialog your placement wins. `#config serverdialogs on|off` is the master switch; **Window ▸ Server Dialogs** reopens any dialog seen this session (#156).
+- **Dialogs that showed sprite names now show their content** — Friends & Enemies lists names and demeanors instead of the word "crossFace"; another character's injuries draws the Injuries sprite grid with transfer buttons; `<image>`, `<skin>` and `<link>` controls render instead of blank rows (#341, #342, #345).
+- **`{display:command}` inline click links** — Genie 4's markup for several clickable links on one line, in `#echo` and script output alike (#362).
+- **`#scriptcheck <name>`** parses a script exactly as a start would and reports every problem with file and line, without running it (#239).
+- **Map spoiler settings** — `#config showmapspoilers off` hides secret exits; `#config avoidmapspoilers on` keeps `#goto` from routing through them. Display and pathfinder only; the map files are untouched (#254).
+- **Repair Maps** — **Maps ▸ Repair Maps (full re-download)…** re-downloads every zone to undo the damage earlier builds did through the lossy round-trip, keeping your own edits. This replaces the manual `.map-shas.json` procedure from the beta.9.5 notes (#352).
+- **Genie 4 saved `.layout` files import** as windowed-mode layouts (#319).
+- **Every panel reopens floating if that is where you left it**, server dialog windows included, and the **Icon, Health and Script bars dock top or bottom** (#359, #349, #357).
+- **Script engine parity** — `%list.length` counts the list, a bare `%var = value` line is an assignment rather than a game command, `genie.put("#…")` from JavaScript runs the meta-command, an action's `put` no longer rewinds the script, and `$scriptlistactive` / `$scriptlistpaused` with `#script` over a list (#247).
+- **Substitutes** get a per-rule whole-words-only toggle and `$globals` in the replacement text (#245, #246); the Genie 4 **`@` caret and `\x`** command-bar directives work (#348).
+- **Durability** — container contents get their own window instead of joining My Inventory (#336), a lost `</left>`/`</right>`/`</spell>` no longer swallows all game text, multi-byte characters survive a socket read boundary (#280), a `.cmd` script no longer dies at its first `<% %>` block on a cold start, and a stalled `/iv` scan can be cancelled.
+- Also: **charged spells keep their time left** in Active Spells (#301), the walker never routes through a `script <name>` arc (#253), `obs sky` captures every body (#355), structured panels render in the Game group (#346), starting a script no longer pauses the game window, **"Always show scrollbars"** (#365), `#config scriptdebugwindow` (#366), script windows listed apart from plugin windows (#367), `perceive health` is parsed (#277), the TTS tab gets its setup controls (#369), **a map floor you are not on draws as a faint map** instead of a grey line-less grid, **the map legend lists only what is on the current floor** with coloured rooms named from the community Maps colour key, a script's moves inform the automapper so a refused move can no longer be credited to a later script step, **every bar and Magic Panels ride on a saved layout** as in Genie 4, the roundtime badge can **Keep Visible** so the command box stops jumping, and the Injuries panel's **Auto-refresh poll and `#config injuriespoll` are removed** now that the server dialog feeds the panel (typing `health` still refines it).
+
+[Full release notes →](https://github.com/GenieClient/Genie5/releases/tag/v5.0.0-beta.9.6)
+
+## v5.0.0-beta.9.5 — Carried Over
 
 A Genie 4 config folder finally arrives intact, and Update Maps stops damaging the maps it was meant to update.
-
-> **📡 Beta channel.** Beta builds ship as GitHub **pre-releases**, so the Core updater's **beta** channel delivers them; **Help → Check for Updates** offers **beta.9.5** as a delta from beta.9.
 
 > ### ⚠️ If you have ever run an earlier release, repair your maps once
 > Every build before this one rewrote downloaded map zones through an exporter that could not represent what it had just read, so `go` and `climb` exits came back as `none` and room descriptions were thinned — a little more on every update. This release stops the damage, but a normal **Update Maps** only rewrites zones whose upstream copy changed, so it will **not** repair what is already there.
@@ -36,7 +55,7 @@ The dialogs DragonRealms has always sent finally have somewhere to appear, the r
 - **Server dialogs get real windows** — DragonRealms sends structured dialogs for things like paying off bank debt or choosing a spell. Genie has always received them and had nowhere to put them, so they were dropped. They now open as ordinary panels you can dock, float, or send to their own window, built from whatever controls the server sent rather than from per-dialog code. The arrangement is worked out from the coordinates in the message instead of fixed pixels, so a dialog laid out for a small fixed window reflows into whatever space your panel has; a control Genie doesn't recognise yet appears as a labelled placeholder rather than vanishing. Where each dialog lives is remembered per character profile, asked once the first time it appears. This is the first phase — the bespoke ones, the aim timer and injuries for other players, come later (#156).
 - **Dialog text no longer leaks into your main window** — some dialog contents arrive as their own stream, tagged with the dialog they belong to. Genie didn't recognise the tag, so that text fell through into the game window as stray lines with no obvious source. It now goes to the dialog it belongs to (#324).
 - **Objects window** — what's on the ground in the room, one item per line, the way Genie 3/4 had it. Open it from Window → Objects; it docks beside Room alongside Mobs and Players. Creatures are left out by default since the Mobs window already lists them — tick **Creatures** in the panel header, or `#config objectscreatures on`, for the Genie 4 behaviour (#329).
-- **Window banners can be hidden** — the accent bar above a dock group repeats what the tab strip below it already says. **View ▸ Window Banners** collapses it and gives the height to your text (#320).
+- **Window banners can be hidden** — the accent bar above a dock group repeats what the tab strip below it already says. **Layout ▸ Window Banners** collapses it and gives the height to your text (#320).
 - **A single bad line can no longer stop your game text** — everything consuming the game stream ran chained together, so the first consumer to hit an error abandoned the rest for that line. Each is now isolated, so a failure costs that one consumer's work on that one line instead of the line, or the session.
 - **A damaged `profiles.json` can no longer lock you out** — an interrupted write made the client fail to start with no message. Profiles are now written through a temp file and swapped into place; an unreadable file is set aside as `.corrupt`, keeping your encrypted passwords for recovery, and the client starts with an empty list.
 - **Panels that re-opened into nothing** — Mobs, Players or any panel from the Window menu could tick its checkmark and never appear. A saved layout kept a zero-width column, and anything re-opened into it was placed correctly and rendered invisible; some layouts had been hiding Mobs and Players for weeks (#331).
@@ -704,7 +723,7 @@ Genie now shows a live **type-ahead counter** in the command bar, and that limit
 
 **Scripting**
 
-- **Editor selection that works** — `#edit` and the ✏ Script Bar icon open your editor in a clear order: Display Settings → Editor Path, then `#config editor`, then your OS default. The Genie 4 `#config editor` setting is now honoured instead of silently ignored. See [Scripting](Scripting#choosing-an-editor).
+- **Editor selection that works** — `#edit` and the ✏ Script Bar icon open your editor in a clear order: Display Settings → Editor Path, then `#config editor`, then your OS default. The Genie 4 `#config editor` setting is now honoured instead of silently ignored. See [Scripting](Scripting#using-an-external-editor-instead).
 - **Create-on-edit** — `#edit <name>` on a script that doesn't exist creates it (Genie 4 parity). An explicit extension (`#edit foo.js`) is used directly; otherwise a small dialog asks which supported type to create (`.cmd` / `.inc` / `.js`). See [Scripting](Scripting#creating-a-new-script).
 
 [Full release notes →](https://github.com/GenieClient/Genie5/releases/tag/v5.0.0-alpha.6.2)

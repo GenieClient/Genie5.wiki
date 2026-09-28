@@ -8,6 +8,8 @@ Genie 5 runs Genie 4 `.cmd` scripts. The engine is a **faithful port** of Genie 
 
 Drop `.cmd` files into your **Scripts** folder — one shared `Scripts/` folder at the data root, used by every character. See [Application Folders](Application-Folders) for the exact path on your OS. No restart needed — Genie picks up new files immediately.
 
+If you set `#config reposcriptdir` (where **Update Scripts** pulls community script repos), Genie looks in your own Scripts folder first and the repo folder second — so a script you've edited locally always wins over the updater's copy.
+
 ## Hello world
 
 Create `Scripts/hello.cmd`:
@@ -30,11 +32,14 @@ Output: `Hello, world!` — `%1` was filled in by the argument you passed.
 # A comment is any script line whose first non-whitespace character is #.
 # That includes lines like "#echo foo" — meta-commands never run as bare
 # script lines; a script runs one by sending it, e.g.:  put #echo done
+# There are no end-of-line comments: "pause 1 # wait" hands "1 # wait"
+# to pause, so keep every comment on its own line.
 
 # Variables:
 #   $name  reads a global / live game-state value
 #   %1, %2 are the arguments passed to the script (%0 is all of them)
 #   var foo bar     sets a local variable (name, then value — no equals sign); read it back as %foo
+#   %foo = bar      is the same assignment, Genie 4's bare form (the "=" is optional)
 
 # Send a command to the game:
 put look
@@ -46,9 +51,9 @@ matchwait
 # Or block until a substring appears:
 waitfor You can move again
 
-# Pause for seconds:
+# Pause for seconds (waitpause is an alias of pause — a plain N-second timer):
 pause 2.5
-waitpause 0.5        # alias of pause — a plain N-second timer
+waitpause 0.5
 
 # Conditionals on live game state:
 if $health < 50 then put chant heal
@@ -79,19 +84,25 @@ Every live game-state field is exposed as a `$variable`, so scripts can read you
 | `$preparedspell` | Prepared spell (or empty). |
 | `$stance` | `offensive` / `advance` / `forward` / `neutral` / `guarded` / `defensive` (full lowercase words). |
 | `$kneeling`, `$prone`, `$sitting`, `$stunned`, `$hidden`, `$webbed`, … | Status booleans. |
-| `$roundtime` | Seconds of roundtime remaining. |
+| `$roundtime` | Seconds of roundtime remaining — recomputed every time it's read, so it counts down. |
 
 Type `#var` at the command bar to see the full live list. The complete table is on [Scripting Reference](Scripting-Reference#engine-set-globals).
 
 ## Running and stopping scripts
 
-```
-.myscript arg1 arg2   # run Scripts/myscript.cmd with %1=arg1 %2=arg2
-#scripts              # list running scripts
-#stop myscript        # stop one script
-#stopall              # stop everything
-#edit myscript        # open it in your editor (creates it if new — see below)
-```
+| Type at the command bar | Does |
+| --- | --- |
+| `.myscript arg1 arg2` | Run `Scripts/myscript.cmd` with `%1`=arg1, `%2`=arg2. |
+| `#scripts` | List running scripts. |
+| `#stop myscript` | Stop one script (`#kill` is a synonym; a bare `#stop` stops the most recently started one). |
+| `#stopall` | Stop everything (`#killall` is a synonym). |
+| `#pauseall` / `#resumeall` | Pause every running script / resume them all. |
+| `#scriptcheck myscript` | Check a script for problems without running it — see below. |
+| `#edit myscript` | Open it in the script editor (creates it if new — see below). |
+
+### Checking a script before you run it
+
+`#scriptcheck <name>` (synonym `#checkscript`) parses a script exactly as starting it would and lists every problem with its file and line number, without running anything: a `goto`/`gosub` or `match` to a label that doesn't exist, `if` without `then`, unbalanced parentheses or `{ }` blocks, an `action` with no `when`, a missing include, and duplicate labels. Jumps whose target is a variable (`goto %next`) are only known at run time and are skipped. It's a quick way to vet an old Genie 4 script before taking it into the game.
 
 ### Creating a new script
 
@@ -106,18 +117,48 @@ an empty file and opens it (matching Genie 4). How the type is chosen:
 Names are bare file names under the `Scripts` folder; path separators and `..`
 are rejected.
 
-### Choosing an editor
+### The script editor
 
-`#edit` (and the ✏ icon on the Script Bar) opens the script in an external
-editor. Genie resolves which editor to use in this order, falling back to the
-next rung if one isn't set or fails to launch:
+`#edit`, **Edit** in the Script Manager, and the ✏ icon on the Script Bar open
+the script in Genie's built-in editor, a window of its own beside the game:
 
-1. **Display Settings → Editor Path** — *Edit → Display Settings*. A full
-   path, e.g. `C:\Program Files\Notepad++\notepad++.exe`.
-2. **`#config editor <path>`** — the Genie 4-parity command, stored in
-   `settings.cfg`. Accepts a full path or a bare executable on your `PATH`
-   (e.g. `code`, `notepad++.exe`).
-3. **OS default** — Notepad on Windows, the default text editor via `open -t`
+- **Line numbers and colours.** Syntax colouring for `.cmd` / `.inc` scripts
+  (comments, labels, commands, `$` / `%` variables, strings, `#commands` inside
+  a `put`) and for `.js` scripts. The colours follow your theme, light or dark.
+  As in the script engine, a line is a comment only when it *starts* with `#`.
+- **Ctrl+S saves** (Cmd+S on macOS). The file keeps its encoding (UTF-8 with or
+  without a byte-order mark, UTF-16, or an older single-byte encoding) and its
+  line endings (CRLF or LF). Saving writes a temporary file first and then swaps
+  it in, so a crash mid-save can't leave half a script behind.
+- **Ctrl+F** opens a search bar for finding text in the script.
+- An `*` in the title means there are unsaved changes. Closing the window then
+  asks whether to save; closing Genie asks about every unsaved script.
+- If another program changes the file while it's open, a bar across the top
+  offers **Reload** (take the new version) or **Keep mine** (your next save
+  overwrites it).
+- Editing a script that's already open brings its window to the front instead
+  of opening a second copy.
+
+`#edit name` opens the same file `.name` would run: the Scripts folder first,
+then the repo-scripts folder, trying `.cmd`, `.inc`, then `.js`. Only files inside
+those folders open this way. Saving doesn't restart a running script: stop and
+start it again to pick up the change.
+
+### Using an external editor instead
+
+To keep editing in your own program, type `#config externaleditor on` (and
+`#config externaleditor off` to come back). The Script Manager's right-click
+**Edit in external editor** opens one file there whatever the setting says.
+Genie picks the external program in this order, falling back to the next rung
+if one isn't set or fails to launch:
+
+1. **Display Settings → Editor Path** (*Edit → Display Settings*), or
+   **Scripts → External Editor → Change…**. A full path, e.g.
+   `C:\Program Files\Notepad++\notepad++.exe`.
+2. **`#config editor <path>`**, the Genie 4 command, stored in `settings.cfg`.
+   Accepts a full path or a bare program name on your `PATH` (e.g. `code`,
+   `notepad++.exe`).
+3. **OS default**: Notepad on Windows, the default text editor via `open -t`
    on macOS, or `xdg-open` on Linux.
 
 A **Script Bar** above the command bar shows what's running, with stop/edit controls; it hides itself when nothing is running.
