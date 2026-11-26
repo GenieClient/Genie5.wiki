@@ -151,6 +151,21 @@ The **Details** panel slides out from the map's right edge when you hover the **
 
 *The **Details** panel pinned open (not in edit mode).*
 
+### A small docked map
+
+Four switches in the **Maps** menu are for keeping the Mapper small and always in view, as a minimap. Until you change one, the map looks and works as described above; each is remembered.
+
+- **Show Map Toolbar** — untick to hide the bar above the map (zone, level, zoom, edit).
+- **Show Map Status Bar** — untick to hide the strip below the map (room title, exit buttons, less-obvious paths).
+- **Open Details on Hover** — untick to stop the Details panel sliding out when the pointer crosses the **DETAILS** strip. It then opens only when you click the strip, and the 📌 pin closes it.
+- **Right-Click Walks to Room** — tick to walk to a room by right-clicking it, with no **Go Here** menu in between. Shift+right-click, a right-click on empty map, and edit mode still open the menu.
+
+**Maps ▸ Show Map Legend** hides the colour key, which helps on a small map too.
+
+![The Maps menu open](images/menu-maps.png)
+
+*The **Maps** menu.*
+
 ## Where maps live
 
 Zone files are XML — one per zone — in your **Maps** folder (`Map1_Crossing.xml`, `Map60_Southern_Trade_Road.xml`, …), alongside an optional `ZoneConnections.xml` for extra cross-zone transit links (most links are read straight out of the maps' own border-room notes; the file augments and overrides those). Jump there with **Maps ▸ Open Maps Folder**; change the location with **Maps ▸ Change Maps Directory…**. See [Application Folders](Application-Folders).
