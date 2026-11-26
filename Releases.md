@@ -976,7 +976,7 @@ A quality-of-life batch that closes a run of community-reported issues, plus map
 
 **Interface**
 
-- **Character-Account identity** in the title bar and profile picker, e.g. `Renucci-MONIL` ([#4](https://github.com/GenieClient/Genie5/issues/4)).
+- **Character-Account identity** in the title bar and profile picker, e.g. `Mychar-MYACCOUNT` ([#4](https://github.com/GenieClient/Genie5/issues/4)).
 - **Browser-style selection** — click-drag to select across multiple lines in the Game window and copy ([#34](https://github.com/GenieClient/Genie5/issues/34)).
 - **Docking** — draggable centre splitters; a panel dragged to a new spot keeps that spot after floating or closing ([#35](https://github.com/GenieClient/Genie5/issues/35)).
 - **Windowed (MDI) document mode** with Genie 4-style window decorations ([#52](https://github.com/GenieClient/Genie5/issues/52)).
