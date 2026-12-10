@@ -85,7 +85,7 @@ Toggle panels from the **Window** menu (two exceptions: the Mapper toggle lives 
 
 *The **Log** window — lines scripts and triggers write with `#echo >log`.*
 
-Every stream window also has an **"Also show this stream in the Main window"** toggle (Configuration → **Layout** → **Windows**, per window — or right-click the window ▸ **Show in Main Window**) that additionally echoes its lines into the main game window, Genie 4-style. The Layout → Windows tab is also where each window's font is set. Highlight rules can likewise be **scoped to specific windows** — see [Configuration & Rules](Configuration#highlights--coloring-text).
+Every stream window also has an **"Also show this stream in the Main window"** toggle (Configuration → **Layout** → **Windows**, per window — or right-click the window ▸ **Show in Main Window**) that additionally echoes its lines into the main game window, Genie 4-style. The Layout → Windows tab is also where each window's font and colours are set, the Room window's included (its title and description also take the `roomname` and `roomdesc` presets). Highlight rules can likewise be **scoped to specific windows** — see [Configuration & Rules](Configuration#highlights--coloring-text).
 
 ![Configuration → Layout → Windows — the window list with per-window title, font, colours, redirect-if-closed, timestamp and the "Also show this stream in the Main window" box](images/config-layout-windows.png)
 
@@ -235,7 +235,7 @@ Two slim, dismissible strips appear just above the vitals bar — but only when 
 
 Type a game command and press **Enter**. Beyond plain commands:
 
-- **Command history** — **↑ / ↓** recall previous input.
+- **Command history** — **↑ / ↓** recall previous input. Commands under 3 characters (`n`, `ne`, `go`) are sent but not kept, as in Genie 4; `#config historyminlength 1` keeps them all.
 - **Meta-commands** start with `#` (for example `#alias`, `#trigger`, `#var`, `#scripts`). These configure Genie rather than going to the game — see [Configuration & Rules](Configuration).
 - **Scripts** start with `.` — `.hunt` runs `Scripts/hunt.cmd`. See [Scripting](Scripting).
 - **Tab-completion** — start typing a `.scriptname` and press **Tab** to complete it.
@@ -271,7 +271,7 @@ Rearrange the panels however you like, then keep the arrangement — the **Layou
 ***Layout → Load Layout** — your saved layouts and the five built-ins.*
 
 - **Layout → Save Layout As… / Load Layout / Manage Layouts…** — keep several named layouts (a "Combat" layout vs. an "In-Character" layout) and switch between them; **Manage Layouts…** also picks the default.
-- **Layout → Save Default Layout** saves what is on screen as the layout the connected profile starts with, in one step; `#layout savedefault` does the same. A window keeps the profile it was last connected on, so this still goes to that profile after a disconnect. In a window with no saved profile it sets the global default instead, the layout every profile without a default of its own starts with; the menu item asks before it does that, the typed command does not. The layout keeps the name it was loaded under; with none loaded, or with a built-in layout loaded, the current default is saved over, and with neither it is saved as `Default` (or `Default 2` and so on, if you already have a layout of that name).
+- **Layout → Save Default Layout** saves what is on screen as the layout the connected profile starts with, in one step; `#layout savedefault` does the same. A window keeps the profile it was last connected on, so this still goes to that profile after a disconnect. In a window with no saved profile it sets the global default instead, the layout every profile without a default of its own starts with; the menu item asks before it does that, the typed command does not. The layout keeps the name it was loaded under; with none loaded, or with a built-in layout loaded, the current default is saved over, and with neither it is saved as `Default` (or `Default 2` and so on, if you already have a layout of that name). A layout you deleted or renamed while it was on screen is saved as a new `Default` as well, and your current default is left as it was. A layout loaded with **Browse for Layout…** keeps its file's name, unless you already have a layout of that name: then it is saved as `Hunting 2`, say, and yours is left alone. The same goes for a shared layout loaded while the profile has a layout of its own by that name.
 - Five layouts ship with Genie and appear in **Load Layout** marked *built-in*: **Strongbox** (the out-of-the-box three-column dock with a floating Mapper), **Shadowveil** (room and story columns around the game text, chatter and experience at right), and **Heirloom** (the Genie 4 arrangement in windowed mode — Game over Talk at the left, the Thoughts/Experience/Whispers/Familiar/Active Spells stack beside it, Arrivals floating over it, and the Mapper filling the right half). Two more are windowed-mode starting points: **Windowed Genie 4 Retro** (Genie 4's first-run layout — Game on the left at 70% of the width, Thoughts, Room and Log stacked down the right) and **Windowed Genie 5 Starter** (Item Log, Familiar, OOC and Assess across the top, Game below, Thoughts, Room and Log down the right). Saving over a built-in makes your own editable copy; deleting that copy brings the shipped one back.
 - **Layout → Reset to Default Layout** restores the three-column arrangement.
 - **Layout → Windowed Mode (MDI)** switches from docked panels to child windows inside the main window, Genie 4-style, keeping the panels you have open. It is what gives windows the Genie 4 title bars; the Genie 4 Classic theme changes colours only. See [Docking Windows](Docking-Windows#windowed-mode-mdi).
@@ -290,6 +290,7 @@ Rearrange the panels however you like, then keep the arrangement — the **Layou
 - **Layout → Window Banners** shows or hides the name bar above each docked panel group. The tab strip already names every panel, so turning it off gives that height back to the text.
 - The Layout menu also holds the rest of the window chrome: **Hands Strip** / **Enhanced Hands Strip** / **Hands Strip Position**, **Roundtime** (Command Bar or Hands Strip; Badge, Countdown Badge or Countdown Bar; Keep Visible), **Status Bar**, **Zone / Room ID** (with **Zone as Number**), **Guild in Title Bar**, **Disconnect Popup**, **Type-Ahead Counter** (hides the pips on the command bar; type-ahead tracking keeps running), and **Reset Layout** (currently the same as Reset to Default Layout).
 - The **Connect dialog** has a per-profile **startup layout** picker, so a character can load its saved layout automatically on connect.
+- Genie opens in the **global default layout** when one is set, before any connection: windowed if it was saved windowed, at its saved window size. A character with a layout of its own switches to it on connect; a character without one keeps the layout Genie opened in. With no global default, Genie opens in the built-in three-column layout.
 - Floating the Mapper, hiding panels you don't use, and moving the hands strip are all remembered.
 - **A saved layout carries every bar**, as Genie 4's did: the hands strip, the Icon Bar, the Health bar and the Script Bar (each one's position and whether it shows) and **Magic Panels**. Loading a layout, or connecting with a character's startup layout, puts them all back. A layout saved before beta.9.6 leaves your current bars alone.
 - **Genie 4 `.layout` files import too.** **File → Import from Genie 4…** converts each saved Genie 4 layout into a windowed-mode layout named `G4 …`, keeping window positions, sizes, which windows are open, and the bars. Fonts and colours aren't part of a layout, and a window Genie 5 has no panel for is skipped and listed in the import summary.
@@ -297,6 +298,8 @@ Rearrange the panels however you like, then keep the arrangement — the **Layou
 ![The Manage Layouts dialog — the list of profile, global and built-in layouts with stars on the defaults, and Copy, Set as Default, Rename and Delete buttons](images/layouts-manage-dialog.png)
 
 ***Manage Layouts…** — copy, rename, delete, and pick the default.*
+
+Rename refuses a name that another layout in the same set already has, in upper or lower case, and the name of a layout that ships with Genie; then nothing changes, the default included. Changing only the case of a layout’s own name, `two` to `Two`, renames it.
 
 ![The Layout menu with the Roundtime submenu open — Command Bar or Hands Strip, the three indicator styles, and Keep Visible](images/menu-layout-roundtime.png)
 
